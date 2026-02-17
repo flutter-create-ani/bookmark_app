@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Smart Bookmark App
 
-## Getting Started
+A private bookmark manager with **real-time sync** across tabs. Sign in with Google, add bookmarks (title + URL), and see updates instantly in every open tab without refresh. Built with Next.js (App Router), Supabase (Auth, Database, Realtime), and Tailwind CSS.
 
-First, run the development server:
+---
+
+## Initially I thought…
+
+I thought I would use **WebSockets** for the real-time bookmark list: emit an event whenever I insert, update, or delete data; the backend would consume that event and then store the data in the database. That approach meant a lot of engineering—managing WebSocket connections, event schemas, and sync logic myself.
+
+I then found that **Supabase** provides the whole orchestration for real-time out of the box, similar to Firebase’s Realtime Database. I could rely on Supabase for live updates and keep the app simple. For privacy, I used **Row Level Security (RLS)**, which PostgreSQL (and Supabase) provide—so each user only sees and edits their own bookmarks without extra backend code. For sign-in I used **Supabase OAuth** (Google), so I didn’t have to build or secure auth flows myself.
+
+---
+
+## Basic setup (run the app locally)
+
+Use **Node.js 20** (Next.js 16 requires it). If you use [nvm](https://github.com/nvm-sh/nvm):
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+nvm use 20
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then install dependencies and start the dev server:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
